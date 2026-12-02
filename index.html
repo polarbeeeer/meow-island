@@ -1264,12 +1264,7 @@ function choose(slot){
   else { const o=c.e.o[index]; applyF(o.f,["mind","hp","luck"]); msg=o.r; title=c.e.t; pickT=o.t; if(o.n) S.follow.push({id:o.n,due:S.age+(o.y||1)}); }
   if(c.scene){
     title=c.scene.t; pickT=c.scene.o[index];
-    const changes=SK.filter(([k])=>S.st[k]!==before[k]).map(([k,label])=>{
-      const change=S.st[k]-before[k];
-      return label+(change>0?" +":" ")+change;
-    });
-    const result=c.scene.r?c.scene.r[index]:"生活中的做法也會影響工作和身心。";
-    msg=changes.length?result+" "+changes.join("、"):result;
+    msg=c.scene.r?c.scene.r[index]:"";
   }
   S.cur=null;
   if(end){ log("🌟 "+title+"：「"+pickT+"」","mile"); renderAll(true,before); endGame("alt",end); return; }
