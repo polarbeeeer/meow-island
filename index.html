@@ -169,6 +169,8 @@ h4.sec{margin:16px 0 8px;font-size:14px}
 .lb th:last-child,.lb td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lb tr.me td{background:var(--terraL)}
 .lbnote{font-size:11.5px;margin:0 0 4px}
+.lbrank{font-weight:700;font-size:14px;margin:0 0 8px}
+.lb tr.gap td{text-align:center;color:var(--ink2);padding:2px;border-bottom:0}
 .lbwrap summary{cursor:pointer;font-weight:700;font-size:14px;margin:14px 0 4px}
 
 /* ---------- island svg ---------- */
@@ -307,6 +309,7 @@ body.frozen #game .stage::after{content:"";position:absolute;inset:0;background:
     <div class="endtop"><div class="grade" id="eGrade">A</div><div><h2 id="eTitle" style="margin:0;font-size:21px"></h2><p class="muted" id="eSub" style="margin:4px 0 0;font-size:13px"></p></div></div>
     <div class="ending" id="eEnding"></div>
     <div class="kv" id="eKv"></div>
+    <div class="lbwrap" hidden><h4 class="sec">喵島排行榜 Top 10</h4><div id="eLb"></div></div>
     <div class="endstats" id="eStats"></div>
     <h4 class="sec">這些年的曲線</h4>
     <svg id="chart" viewBox="0 0 600 220" aria-label="職涯與心理曲線"></svg>
@@ -315,7 +318,6 @@ body.frozen #game .stage::after{content:"";position:absolute;inset:0;background:
     <ul class="timeline" id="eTl"></ul>
     <h4 class="sec">成就 <span class="muted" id="eAchN" style="font-weight:400"></span></h4>
     <div class="badges" id="eAch"></div>
-    <div class="lbwrap" hidden><h4 class="sec">喵島排行榜 Top 10</h4><div id="eLb"></div></div>
     <div class="row" style="margin-bottom:8px">
       <button class="btn terra" id="again" type="button">再投胎一次</button>
       <button class="btn ghost" id="same" type="button">同一顆種子</button>
@@ -1405,35 +1407,52 @@ const ZERO_TXT={pro:"專業掉到谷底，你決定先離開喵喵金控，重�
 /* ================= 排行榜 ================= */
 // 部署 Apps Script 後，把網址貼在這裡；留空就不會上傳也不會顯示排行榜
 const LB_URL = "https://script.google.com/macros/s/AKfycbwFQxXD9YmSikZkm3oy3tBVKoURNNVcqaEorf-LY2LOha-uP642pgkVBvycK3wCgwXd/exec";
-let LB_MINE = null;   // 這一局送出的成績，用來在榜上標出自己
+let LB_SUBMIT = null;   // 這一局送出成績的結果（含即時名次）
 function submitScore(kind,key){
+  LB_SUBMIT=null;
   if(!LB_URL || SPEED>1) return;   // 用 ?speed= 快轉測試的局不上傳
-  LB_MINE={name:S.name,cash:S.cash};
-  fetch(LB_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
-    body:JSON.stringify({name:S.name,grade:S.grade,cash:S.cash,kind,key:key||""})}).catch(()=>{});
+  // 不加自訂標頭，瀏覽器才不會先送預檢請求，也才能讀到回傳的名次
+  LB_SUBMIT=fetch(LB_URL,{method:"POST",body:JSON.stringify({name:S.name,grade:S.grade,cash:S.cash,kind,key:key||""})})
+    .then(r=>r.json()).then(d=>d&&d.ok?d:null).catch(()=>null);
 }
-function loadBoard(box){
+const LB_OLD={"數據分析專員":1,"資深分析師":2,"部門主管":5,"高階主管":6};
+function lbRow(body,r,cls){
+  const tr=document.createElement("tr"); if(cls) tr.className=cls;
+  const title=LB_OLD[r.title]?GN[LB_OLD[r.title]]:r.title;
+  [r.rank,r.name,title,fmtM(r.cash)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+  body.appendChild(tr);
+}
+function renderBoard(box,d,me){
+  box.innerHTML="";
+  if(me){
+    const h=document.createElement("p"); h.className="lbrank";
+    h.textContent=me.inTop?`🎉 這次排名第 ${me.rank} 名，擠進前 ${d.top.length>=10?10:d.top.length} 名！`
+                          :`這次排名第 ${me.rank} 名（共 ${me.total} 局），離前 10 名還差 ${me.rank-10} 名。`;
+    box.appendChild(h);
+  }
+  if(!d.top||!d.top.length){ box.insertAdjacentHTML("beforeend",'<p class="muted lbnote">還沒有人上榜，快來搶第一名！</p>'); return; }
+  const tb=document.createElement("table"); tb.className="lb";
+  tb.innerHTML="<thead><tr><th>#</th><th>匿名</th><th>職位</th><th>總資產</th></tr></thead>";
+  const body=document.createElement("tbody");
+  d.top.forEach(r=>lbRow(body,r,r.me?"me":""));
+  if(me&&!me.inTop){
+    const gap=document.createElement("tr"); gap.className="gap"; gap.innerHTML='<td colspan="4">⋯</td>'; body.appendChild(gap);
+    lbRow(body,me,"me");
+  }
+  tb.appendChild(body); box.appendChild(tb);
+  const p=document.createElement("p"); p.className="muted lbnote";
+  p.textContent="即時更新"+(d.updated?"・"+new Date(d.updated).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"");
+  box.appendChild(p);
+}
+function loadBoard(box,withMine){
   if(!LB_URL||!box) return;
-  const wrap=box.closest(".lbwrap"); wrap.hidden=false;
-  box.innerHTML='<p class="muted lbnote">讀取中…</p>';
-  fetch(LB_URL).then(r=>r.json()).then(d=>{
-    box.innerHTML="";
-    if(!d.top||!d.top.length){ box.innerHTML='<p class="muted lbnote">還沒有人上榜，等下一次更新吧。</p>'; return; }
-    const tb=document.createElement("table"); tb.className="lb";
-    tb.innerHTML="<thead><tr><th>#</th><th>匿名</th><th>職位</th><th>總資產</th></tr></thead>";
-    const body=document.createElement("tbody");
-    d.top.forEach(r=>{
-      const tr=document.createElement("tr");
-      if(LB_MINE&&r.name===LB_MINE.name&&r.cash===LB_MINE.cash) tr.className="me";
-      const OLD={"數據分析專員":GN[1],"資深分析師":GN[2],"部門主管":GN[5],"高階主管":GN[6]}; const title=OLD[r.title]||r.title;
-      [r.rank,r.name,title,fmtM(r.cash)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
-      body.appendChild(tr);
-    });
-    tb.appendChild(body); box.appendChild(tb);
-    const p=document.createElement("p"); p.className="muted lbnote";
-    p.textContent="每小時更新一次"+(d.updated?"・上次更新 "+new Date(d.updated).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"")+(LB_MINE?"。你剛剛的成績會在下次更新後出現。":"");
-    box.appendChild(p);
-  }).catch(()=>{ box.innerHTML='<p class="muted lbnote">排行榜暫時讀不到，晚點再試。</p>'; });
+  box.closest(".lbwrap").hidden=false;
+  const fallback=note=>fetch(LB_URL).then(r=>r.json()).then(d=>{ renderBoard(box,d,null); if(note) box.insertAdjacentHTML("afterbegin",'<p class="muted lbnote">'+note+'</p>'); })
+    .catch(()=>{ box.innerHTML='<p class="muted lbnote">排行榜暫時讀不到，晚點再試。</p>'; });
+  if(withMine&&LB_SUBMIT){
+    box.innerHTML='<p class="muted lbnote">正在計算這次的排名…</p>';
+    LB_SUBMIT.then(d=>{ if(d&&d.top) renderBoard(box,d,d.me); else fallback("這次的成績沒有送出成功，下面是目前的排行榜。"); });
+  } else fallback();
 }
 const GT=["","穩穩的專員喵生","可靠的資深喵","帶隊的組長喵","撐起一片天的經理喵","部門的頂梁喵","站上島頂的執行長喵"];
 function endGame(kind,key){
@@ -1485,7 +1504,7 @@ function renderEnd(kind,key,letter,life,got,saved){
   const ab=$("eAch"); ab.innerHTML="";
   $("eAchN").textContent="（累計 "+Object.keys(saved).filter(k=>ACH[k]).length+" / "+Object.keys(ACH).length+"）";
   for(const k in ACH){ const s=document.createElement("span"); s.className="badge"+(saved[k]?"":" lock"); s.textContent=(saved[k]?ACH[k][0]+" "+ACH[k][1]:"❔ ？？？")+(got[k]?" ✨":""); ab.appendChild(s); }
-  loadBoard($("eLb"));
+  loadBoard($("eLb"),true);
 }
 function drawChart(){
   const svg=$("chart"); svg.innerHTML="";
@@ -1562,7 +1581,7 @@ $("go").addEventListener("click",()=>{ const s=pendingSeed?pendingSeed.seed:null
 $("nm").addEventListener("keydown",e=>{ if(e.key==="Enter") $("go").click(); });
 $("start").addEventListener("click",startGame);
 $("bPause").addEventListener("click",()=>setPaused(!S.paused));
-$("again").addEventListener("click",()=>{ $("nm").value=S.name; S=null; ISL=null; try{history.replaceState(null,"",location.pathname)}catch(e){} show("title"); });
+$("again").addEventListener("click",()=>{ $("nm").value=S.name; S=null; ISL=null; try{history.replaceState(null,"",location.pathname)}catch(e){} show("title"); loadBoard($("tLb")); });
 $("same").addEventListener("click",()=>{ $("nm").value=S.name; chosenBreed=S.breed; const sd=S.seed; S=null; ISL=null; toIntro(sd); });
 $("share").addEventListener("click",async()=>{ const url=location.href.split("#")[0]+"#"+S.seed+"-"+S.breed; try{ await navigator.clipboard.writeText(url); $("share").textContent="已複製，傳給朋友挑戰吧"; }catch(e){ $("share").textContent="種子碼："+S.seed; } });
 window.MEOW={get S(){return S},choose,endYear,startYear,DATA};
