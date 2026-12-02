@@ -342,7 +342,7 @@ const EV=[
  {t:"先把分行的同事認一輪",f:{peer:4,perf:-1},r:"下班前，分行同事都記住了新來的銀行專員，手冊還有幾頁沒讀。",set:["network"]}]},
 
 /* ---------- 劇情鏈①：數字可以好看一點嗎（造假→稽核） ---------- */
-{id:"C-FRAUD",k:"職場抉擇",z:"boss",a:[23,34],g:[1,3],w:4,t:"數字可以好看一點嗎",d:"季報前一晚，主管要你把流失率「微調一下」，好讓數字壓在目標線下。他說：「大家都這樣做。」",o:[
+{id:"C-FRAUD",k:"職場抉擇",z:"boss",a:[23,34],g:[1,3],w:2,t:"數字可以好看一點嗎",d:"季報前一晚，主管要你把流失率「微調一下」，好讓數字壓在目標線下。他說：「大家都這樣做。」",o:[
  {t:"照做，流失率公式寫在最不起眼的角落",f:{trust:5,perf:3,mind:-4},r:"報告很好看，主管拍拍你的肩。你把那封郵件存進了一個資料夾。",set:["fraud"],nx:["C-AUDIT",3,5]},
  {t:"婉拒，提出兩個誠實的呈現方式",f:{trust:-4,pro:3,mind:2},r:"主管沉默了十秒，最後選了你的版本，但那週對你很冷淡。",set:["honest"],nx:["C-AUDIT",3,5]},
  {t:"交兩個版本，讓主管自己選",f:{trust:1,mind:-2},r:"他選了好看的那版。至少不是你按下送出鍵的。",set:["fraudHalf"],nx:["C-AUDIT",3,5]}]},
@@ -388,7 +388,7 @@ const EV=[
  {t:"維持副業，不擴張",f:{hp:-3,cash:30,perf:-2},r:"每月多一筆收入，代價是你很久沒有睡過完整的週末。"}]},
 
 /* ---------- 劇情鏈⑤：戀愛→結婚→小喵 ---------- */
-{id:"C-LOVE",k:"人生抉擇",z:"market",a:[23,33],w:3,req:S=>!has("partner"),t:"隔壁組的那隻貓",d:"跨部門專案結束那晚，隔壁組的分析貓貓問你：「要不要一起去夜市？」",o:[
+{id:"C-LOVE",k:"人生抉擇",z:"market",a:[23,33],w:1.5,req:S=>!has("partner"),t:"隔壁組的那隻貓",d:"跨部門專案結束那晚，隔壁組的分析貓貓問你：「要不要一起去夜市？」",o:[
  {t:"答應，就當朋友吃個飯",f:{mind:4},r:"你們從貓罐頭聊到相對論，回過神來夜市都收攤了。",set:["dating"],nx:["C-LOVE2",1,2]},
  {t:"婉拒，公私分明比較好",f:{trust:1,mind:-1},r:"對方笑說下次吧。後來就沒有下次了喵。"},
  {t:"約上兩組的人一起去",f:{peer:4},r:"那晚很熱鬧，兩組的合作也順了許多。"}]},
@@ -1556,7 +1556,6 @@ function storyText(){
 function toIntro(seed){
   const name=($("nm").value||"").trim()||["小橘","麻糬","黑糖","奶茶","阿虎","豆花","湯圓","可可"][Math.floor(Math.random()*8)];
   initState(name,seed||newSeed(),chosenBreed);
-  try{ history.replaceState(null,"","#"+S.seed+"-"+S.breed); }catch(e){}
   SIDE=drawIsland($("iIsland"),{hero:BMAP[S.breed],at:"lobby"});
   $("iName").textContent=name+"，22 歲";
   $("iStory").textContent=storyText();
@@ -1577,7 +1576,7 @@ function startGame(){
   log("👋 "+BMAP[S.breed].n+" "+S.name+" 加入喵喵金控，職稱「"+GN[S.grade]+"」。","mile");
   renderAll(); clockUpdate(); startYear();
 }
-$("go").addEventListener("click",()=>{ const s=pendingSeed?pendingSeed.seed:null; pendingSeed=null; toIntro(s); });
+$("go").addEventListener("click",()=>{ const s=pendingSeed?pendingSeed.seed:null; pendingSeed=null; if(s){ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){} } toIntro(s); });
 $("nm").addEventListener("keydown",e=>{ if(e.key==="Enter") $("go").click(); });
 $("start").addEventListener("click",startGame);
 $("bPause").addEventListener("click",()=>setPaused(!S.paused));
