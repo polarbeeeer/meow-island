@@ -1254,7 +1254,7 @@ const ACH={
 const ZERO_TXT={pro:"專業掉到谷底，你決定先離開喵喵金控，重新充電。",perf:"績效歸零，你和公司好聚好散。",trust:"主管不再信任你，你被請進人資室喝咖啡。",peer:"同事關係歸零，這座島待不下去了。",mind:"心理餘裕用完了，你決定先放下工作，好好休息。",hp:"身體亮起紅燈，你提早離開了職場。",luck:"運氣用光了，連貓砂都會打翻。你決定先休息一陣子。"};
 /* ================= 排行榜 ================= */
 // 部署 Apps Script 後，把網址貼在這裡；留空就不會上傳也不會顯示排行榜
-const LB_URL = "";
+const LB_URL = "https://script.google.com/macros/s/AKfycbwFQxXD9YmSikZkm3oy3tBVKoURNNVcqaEorf-LY2LOha-uP642pgkVBvycK3wCgwXd/exec";
 let LB_MINE = null;   // 這一局送出的成績，用來在榜上標出自己
 function submitScore(kind,key){
   if(!LB_URL || SPEED>1) return;   // 用 ?speed= 快轉測試的局不上傳
