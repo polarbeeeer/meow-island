@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>喵島職場生活｜MEOW ISLAND</title>
-<meta name="description" content="一隻貓從 22 歲的數據分析專員開始，一路走到 65 歲退休。手機開網頁就能玩，一局大約 12 分鐘。">
+<meta name="description" content="一隻貓從 22 歲的銀行專員開始，一路走到 65 歲退休。手機開網頁就能玩，一局大約 6 分鐘。">
 <meta name="theme-color" content="#DB6A41">
 <meta property="og:type" content="website">
 <meta property="og:title" content="喵島職場生活｜MEOW ISLAND">
-<meta property="og:description" content="22 歲當數據分析專員，65 歲退休結算。你的貓能爬到島頂嗎？一局約 12 分鐘。">
+<meta property="og:description" content="22 歲當銀行專員，65 歲退休結算。你的貓能爬到島頂嗎？一局約 6 分鐘。">
 <meta property="og:locale" content="zh_TW">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🐱</text></svg>">
 <style>
@@ -245,7 +245,7 @@ body.frozen #game .stage::after{content:"";position:absolute;inset:0;background:
   <div class="sheet">
     <div class="kick">Hello, Meow / 22</div>
     <h1>22 歲，第一份工作</h1>
-    <p class="lead">你的貓剛進喵喵金控，當數據分析專員。職場題目和生活小事會一件件發生，一路走到 65 歲退休結算。一局大約 6 分鐘，要做選擇時，時間會先停下來。</p>
+    <p class="lead">你的貓剛進喵喵金控，從銀行專員做起。職場題目和生活小事會一件件發生，一路走到 65 歲退休結算。一局大約 6 分鐘，要做選擇時，時間會先停下來。</p>
     <div class="field"><label for="nm">你的貓叫什麼名字</label><input id="nm" maxlength="8" placeholder="可留空，隨機取名" autocomplete="off"></div>
     <div class="field" style="margin-bottom:0"><label id="bl">選一個品種 <span id="bCount"></span></label>
       <div class="btabs" id="btabs" role="tablist"></div>
@@ -334,10 +334,10 @@ const DATA = {"W":{"N-A1-R1-1":{"k":"一般","t":"前輩當眾說你做錯了","
 const has=(...fl)=>fl.every(x=>S.F[x]);
 const EV=[
 /* ---------- 開場：22 歲報到 ---------- */
-{id:"OPEN",k:"Work",z:"lobby",fu:1,t:"報到第一天",d:S=>`人資遞給你門禁卡和一台筆電。主管丟來一份 KPI 報表：「先熟悉一下。」${S.bg.per.n==="社恐"?"你看著滿屋子陌生人，手心有點濕。":"導師名單上，還有一格空著。"}`,o:[
+{id:"OPEN",k:"Work",z:"lobby",fu:1,t:"報到第一天",d:S=>`人資遞給你識別證。主管給你一份分行服務手冊，請你先熟悉開戶、轉帳和交接流程。${S.bg.per.n==="社恐"?"你看著滿屋子陌生人，手心有點濕。":"導師名單上，還有一格空著。"}`,o:[
  {t:"主動找一位資深前輩當導師",f:{peer:3,pro:2,mind:-1},r:"老鳥阿灰答應帶你，第一週就教你三個沒寫在文件裡的坑。",set:["mentor"],nx:["C-MENTOR",3,5]},
- {t:"埋頭先把報表和資料表摸透",f:{pro:4,peer:-1},r:"你把每張表的欄位都畫成了關聯圖，只是午餐都一個人吃。"},
- {t:"先把整層樓的人認一輪",f:{peer:4,perf:-1},r:"下班前，整層樓都記住了新來分析師的名字。",set:["network"]}]},
+ {t:"埋頭讀手冊，把常見服務流程畫成圖",f:{pro:4,peer:-1},r:"你把容易搞混的步驟整理成一張圖，只是午餐一個人吃。"},
+ {t:"先把分行的同事認一輪",f:{peer:4,perf:-1},r:"下班前，分行同事都記住了新來的銀行專員，手冊還有幾頁沒讀。",set:["network"]}]},
 
 /* ---------- 劇情鏈①：數字可以好看一點嗎（造假→稽核） ---------- */
 {id:"C-FRAUD",k:"職場抉擇",z:"boss",a:[23,34],g:[1,3],w:4,t:"數字可以好看一點嗎",d:"季報前一晚，主管要你把流失率「微調一下」，好讓數字壓在目標線下。他說：「大家都這樣做。」",o:[
@@ -618,7 +618,7 @@ const ALT={
 const YEAR_MS = 2000;                 // 每一年實際跑的時間；遇到抉擇會暫停（43 年 × 2 秒 ＋ 約 27 題選擇 ≈ 6 分鐘）
 const SPEED = Math.min(40,Math.max(1,+(new URLSearchParams(location.search).get("speed"))||1)); // 測試用快轉
 const START_AGE = 22, LAST_AGE = 64;  // 22～64 歲出題，65 歲退休結算
-const GN = ["","數據分析專員","資深分析師","組長","經理","處長","執行長"];
+const GN = ["","銀行專員","資深分析師","組長","經理","處長","執行長"];
 // 升遷門檻：TH[g] = 成為職等 g 需要的 [專業, 績效, 主管信任, 同事關係]
 const TH = [null,[0,0,0,0],[45,45,40,35],[55,55,50,50],[65,65,65,60],[66,69,69,64],[70,73,73,67]];
 const SAL = [0,60,78,98,128,170,240];   // 各職等年薪（萬），每年存下三成成為資產
@@ -893,6 +893,142 @@ function zoneForWork(id,q){
 }
 const LIFEZ={小確幸:"market",天氣:"park",居家:"home",飲食:"market",休閒:"station",購物:"home",小意外:"station",通勤:"station",運動:"park",地方日常:"market",旅行:"station",興趣:"park",家庭:"home",友情:"market",休息:"home",重逢:"park",身體:"home",寵物:"home",租住:"home",人情:"market",照顧:"home",時間:"station",運氣:"station",關係:"park",理財:"home"};
 
+// 情境依種子決定。各情境的選項依原題順序對應，沿用同一組數值、旗標與後續劇情。
+const OPENING_SCENES=[
+  null,
+  {th:"通勤",t:"第一天通勤就下大雨",d:"報到這天，捷運出口雨大得看不清招牌。你和幾位喵喵金控的同事前後腳到分行，離新人簡介還有一點時間。",
+    o:["請剛才替你指路的阿灰帶你熟悉分行","先把包包擦乾，自己讀完新人手冊","拿著面紙去茶水間，和一起淋雨的同事打招呼"],
+    r:["阿灰答應當你的導師，還帶你走了好幾遍分行的服務流程。","你整理好一份開戶流程筆記，只是錯過了和同事聊天的機會。","同事們都記得那包面紙，你回座位才發現手冊還沒讀完。"]},
+  {th:"飲食",t:"新人午餐，空位只剩兩桌",d:"當銀行專員的第一天，巷口便當店擠滿了人。資深同事阿灰在角落招手，另一桌是剛入行的新同事。你手邊還有一本沒讀完的新手冊。",
+    o:["坐到阿灰旁邊，請他當你的導師","外帶回去，邊吃邊整理手冊裡的流程","和其他新人併桌，順便認識每個人"],
+    r:["阿灰答應帶你，還在便當紙盒背面畫出最容易搞混的服務流程。","你釐清了幾個常見的作業問題，午餐也自己吃完了。","大家約好明天一起吃飯，你的手冊還停在同一頁。"]},
+  {th:"租住",t:"搬家之後，第一天從新家上班",d:"為了就近到分行上班，你剛租了附近的小套房。報到時同事正在交換附近的生活情報，你也想在正式接手工作前留點時間準備。",
+    o:["問住附近的阿灰，能不能也帶你熟悉分行工作","記下最近的超市，先把開戶和交接流程讀熟","留下來跟大家交換私房店家，順便記住同事的名字"],
+    r:["阿灰答應當你的導師，還找時間帶你走過一次交接流程。","你先有了一份自己的流程筆記，打招呼留到明天。","你多了一串買晚餐的好去處，也認識了分行同事，手冊還沒翻完。"]}
+];
+
+const EARLY_LIFE_SCENES={
+  "N-A1-R1-1":{th:"居家",t:"回收車快到了，整棟樓都看著你",
+    d:"你照公寓舊公告把回收分好，樓長當著鄰居說這樣不收。巷口已經聽得到回收車的音樂。",
+    o:[
+      "先把確定能收的搬下樓，其他的等樓長有空再問",
+      "拿出舊公告，請鄰居一起弄清楚新規定是哪一版",
+      "請樓長私下示範怎麼分，再整理成全棟都看得懂的圖卡"
+    ]},
+  "N-A1-R1-2":{th:"地方日常",t:"社區電影還沒開演，爆米花先沒人顧",
+    d:"大家在公園籌辦露天電影。負責爆米花的鄰居臨時缺席，投影機也還沒試，可是小朋友已經排成一排。",
+    o:[
+      "留在攤位陪小朋友排隊，請朋友幫忙試最後一輪投影",
+      "先把投影和聲音測好，請主辦方晚一點再開攤",
+      "提議先用小碗分裝，自己示範一次，讓大家輪著發"
+    ]},
+  "N-A1-R1-3":{th:"旅行",t:"家人說快決定，原來只想知道去哪吃飯",
+    d:"你在家族旅行群組整理了半天景點和交通。表姐突然問：「剩一小時就要集合，我們到底要去哪裡吃？」",
+    o:[
+      "先貼三家可能有位子的店，註明哪些資訊還沒確認",
+      "請大家先等一下，查清楚營業時間、座位和公車班次再回覆",
+      "先打一通電話確認一家有位子的店，請表姐一起敲定集合地點"
+    ]},
+  "N-A1-R2-1":{th:"運動",t:"球場快關燈了，朋友的球拍還沒穿好線",
+    d:"你約朋友下班打球。老同學帶了線材，卻在最後一步卡住，笑著把球拍遞來：「你平常不是最會弄這個嗎？」",
+    o:[
+      "自己把球拍整理好，晚一點上場也沒關係",
+      "花十分鐘教他找問題，再讓他自己收尾",
+      "跟主揪談好今晚先輪借球拍，也說清楚下次誰要提早準備"
+    ]},
+  "N-A1-R2-2":{th:"興趣",t:"桌遊規則書差一行，就要送印了",
+    d:"你和朋友做的桌遊要在市集亮相。排版好的規則書只印了主揪的名字，明天一早就要送去印刷。",
+    o:[
+      "請排版的朋友補上每個人負責的部分",
+      "先讓規則書準時送印，跟主揪約好在市集上由你介紹玩法",
+      "把試玩紀錄整理出來，請大家確認分工後再送印"
+    ]},
+  "N-A1-R2-3":{th:"家庭",t:"家族群的晚安圖，比明天的高鐵票還急",
+    d:"長輩連貼好幾張晚安圖，親戚私訊說你應該帶頭回。明天要搭的高鐵票還沒訂，手機一直震。",
+    o:[
+      "每張都回一句，順便陪長輩聊幾句",
+      "把群組靜音，安靜訂好明天的票",
+      "回一張全家都懂的梗圖，說聲晚安就把手機放下"
+    ]},
+  "N-A2-R1-1":{th:"居家",t:"合租的帳單怎麼又找你",
+    d:"室友習慣把水電帳單和採買收據都傳給你。這週你原本想查清楚電費為什麼突然變高，今晚卻又得分帳。",
+    o:[
+      "照原本的方式把這期帳算完",
+      "提議分帳輪值，把省下的時間拿來核對用電紀錄",
+      "一口氣整理好全部收據，請室友留時間聽你的省電提案"
+    ]},
+  "N-A2-R1-2":{th:"友情",t:"貓咪迷因洗掉了訂位訊息",
+    d:"朋友群組聊得正熱鬧，訂位的人在等大家確認人數。你晚點還要幫忙把訂金湊齊，餐廳只保留座位到晚上八點。",
+    o:[
+      "先回一張貼圖暖場，順手提醒大家報人數",
+      "靜音半小時，先把自己負責的訂金湊齊",
+      "另開投票整理到場名單，請大家集中回覆"
+    ]},
+  "N-A2-R1-3":{th:"運動",t:"跟跑團教練一起等紅燈",
+    d:"晨跑結束，你和跑團教練剛好在路口等紅燈。你試跑了一條避開車流的新路線，但下個綠燈很快就要亮了。",
+    o:[
+      "用半分鐘說明新路線和會合點",
+      "問教練下次練完能否留幾分鐘，一起看你畫的路線圖",
+      "直接爭取下次用大家的練跑時間試走新路線"
+    ]},
+  "N-A2-R2-1":{th:"家庭",t:"每次換手機都叫你教",
+    d:"長輩想趁家庭聚會請你教大家用新手機。你答應整理全家的老照片，掃描機只借到這個週末。",
+    o:[
+      "照舊一對一陪大家設定，有空再整理照片",
+      "跟長輩約好集中教學的時段，先保留週末的掃描時間",
+      "先把全家相簿交出來，手機設定請大家各自找人幫忙"
+    ]},
+  "N-A2-R2-2":{th:"購物",t:"團購想借你的名字",
+    d:"鄰居要揪一團二手小家電，請你一起掛名收單，說有熟面孔比較容易成團。你還沒看過賣家的退貨規則。",
+    o:[
+      "先逐項確認付款和退貨規則，再決定要不要掛名",
+      "先答應幫忙收單，再請鄰居把重點整理給你",
+      "只答應幫忙核對一次商品清單，請鄰居自己收單"
+    ]},
+  "N-A2-R2-3":{th:"飲食",t:"帶一鍋湯，怎麼變成固定任務",
+    d:"你上次帶了自煮的蘿蔔湯去野餐。這次大家連你的湯勺都算在分工表上，你原本只打算帶個飯糰出門。",
+    o:[
+      "再熬一鍋，大家喝得開心就好",
+      "先說好這次只帶自己的飯糰，把時間留給原本的安排",
+      "提議輪流帶一道菜，這次先一起訂好輪值方式"
+    ]},
+  "N-SH-01":{th:"地方日常",t:"跳蚤市場的兩份箱單",
+    d:"社區跳蚤市場快開門，兩張清單上的物品數量差了一倍。主辦人需要先擺好攤位，捐物的人又等著確認箱子有沒有到齊。",
+    o:[
+      "先照已核對的清單擺攤，把有出入的箱子暫時放到一旁",
+      "請主辦人等一下，拿原始標籤逐箱核對並記下差異",
+      "揪隔壁攤一起認領箱子，邊佈置邊確認清單"
+    ]},
+  "N-SH-02":{th:"照顧",t:"故事讀到一半，孩子想演出來",
+    d:"你和朋友輪流在圖書館說故事。孩子臨時想把最後一頁演出來，下一場活動快開始，館員原本只留了朗讀的時間。",
+    o:[
+      "和搭檔用現成道具加一小段，照時間結束，散場再跟館員說",
+      "先問館員能不能加演，安排時間後再和搭檔討論",
+      "把故事改成一張可帶回家的角色卡，請搭檔一起試讀"
+    ]},
+  "N-SH-03":{th:"居家",t:"公寓門口的新指標只能署一個人",
+    d:"你和鄰居一起重畫公寓的停車指引，管委會今晚就要送印，版面只剩一行可以寫製作者。",
+    o:[
+      "先以自己的名字送印，附上住戶確認過的版本",
+      "請管委會等等，把參與的鄰居都加上去",
+      "重新排版成共同署名，讓鄰居先看過再送印"
+    ]},
+  "N-SH-04":{th:"友情",t:"朋友的貨車遲到，租借時間卻快到了",
+    d:"朋友搬家的貨車塞在路上，你租來的推車必須準時還。另一位朋友正在樓下等你決定，房東也約好今天要點交。",
+    o:[
+      "先留下來幫忙搬能搬的箱子，再趕去還推車",
+      "先把裝車順序排好，照約定還車，請朋友接手帶隊",
+      "先找房東和租借店確認可行的時間，再通知朋友一起調整"
+    ]},
+  "N-SH-05":{th:"旅行",t:"目的地到了，集合點還在改",
+    d:"你和朋友搭火車出遊，餐廳已經點了菜，還沒到的那組卻傳來三個不同的集合點。大家想準時吃飯，也不想有人走丟。",
+    o:[
+      "先請到場的人開動，你邊吃邊回訊息指路",
+      "停下來核對每組的位置，確認集合點後再一起開飯",
+      "請已到的朋友分頭聯絡，幫每組人配一位帶路的夥伴"
+    ]}
+};
+
 /* ================= 狀態 ================= */
 let S=null;
 const $=id=>document.getElementById(id);
@@ -1042,12 +1178,15 @@ function fireSlot(){
 }
 function showWork(id){
   const q=DATA.W[id]; S.seenW[id]=++S.n; S.nCh++;
-  const z=zoneForWork(id,q);
+  // 生活情境使用獨立的雜湊，不消耗決定題序與判定結果的亂數。
+  const variant=S.age<=29 ? EARLY_LIFE_SCENES[id] : null;
+  const scene=variant && hashStr(`${S.seed}|${S.breed}|${id}|${S.n}|life`)%3!==0 ? variant : null;
+  const z=scene?LIFEZ[scene.th]:zoneForWork(id,q);
   const opts=shuffle(q.o.map((o,i)=>i));
-  S.cur={kind:"W",id,q,z,opts}; S.wait=true;
+  S.cur={kind:"W",id,q,z,opts,scene}; S.wait=true;
   moveHero(z,"❗");
-  const kick=q.k==="降職"?"職等調整":q.k==="底階警訊"?"考核談話":"Work";
-  renderCard({kick,z,t:q.t,d:q.d,opts:opts.map(i=>q.o[i].t)});
+  const kick=scene?"Life":q.k==="降職"?"職等調整":q.k==="底階警訊"?"考核談話":"Work";
+  renderCard({kick,z,t:scene?scene.t:q.t,d:scene?scene.d:q.d,opts:opts.map(i=>scene?scene.o[i]:q.o[i].t)});
 }
 function showLife(id){
   const e=DATA.L[id]; S.seenL[id]=++S.n;
@@ -1089,7 +1228,8 @@ function resolve(o){
 }
 function showEv(id){
   const e=EVM[id]; S.seenE[id]=++S.n;
-  const z=e.z||"desk", d=val(e.d)||"";
+  const scene=id==="OPEN" && OPENING_SCENES[hashStr(`${S.seed}|${S.breed}|opening`)%OPENING_SCENES.length];
+  const z=scene?LIFEZ[scene.th]:(e.z||"desk"), d=scene?scene.d:(val(e.d)||"");
   if(e.auto){
     const before=snap(), out=resolve(e);
     moveHero(z,mood(before)); S.cur=null;
@@ -1101,9 +1241,9 @@ function showEv(id){
   S.nCh++;
   const all=val(e.o).filter(o=>!o.req||o.req(S));
   const opts=all.map((o,i)=>i);
-  S.cur={kind:"E",id,e,z,all,opts}; S.wait=true;
+  S.cur={kind:"E",id,e,z,all,opts,scene}; S.wait=true;
   moveHero(z,"❗");
-  renderCard({kick:e.k,z,t:e.t,d,opts:opts.map(i=>all[i].t)});
+  renderCard({kick:scene?"Life":e.k,z,t:scene?scene.t:e.t,d,opts:opts.map(i=>scene?scene.o[i]:all[i].t)});
 }
 const POS={pro:"你對做法更有把握",perf:"事情順利交付",trust:"主管對你多了點信任",peer:"同事對你更有好感",mind:"心裡踏實了一些",hp:"身體輕鬆一點",luck:"運氣不錯"};
 const NEG={pro:"但有些細節還沒弄清楚",perf:"但進度慢了一點",trust:"但主管不太買單",peer:"但有同事不太開心",mind:"不過你覺得有點累",hp:"身體有點吃不消",luck:"運氣差了一點"};
@@ -1114,17 +1254,30 @@ function feedback(f,keys){
 }
 function choose(slot){
   if(!S.cur||!S.wait) return;
-  const c=S.cur, before=snap(); let msg, title, pickT, end=null;
-  if(c.kind==="W"){ const o=c.q.o[c.opts[slot]]; applyF(o.f,["pro","perf","trust","peer","mind","hp","luck"]); msg=feedback(o.f,["pro","perf","trust","peer","mind","hp","luck"]); title=c.q.t; pickT=o.t; }
-  else if(c.kind==="E"){ const o=c.all[c.opts[slot]]; const out=resolve(o); msg=out.r; end=out.end; title=c.e.t; pickT=o.t; }
-  else { const o=c.e.o[c.opts[slot]]; applyF(o.f,["mind","hp","luck"]); msg=o.r; title=c.e.t; pickT=o.t; if(o.n) S.follow.push({id:o.n,due:S.age+(o.y||1)}); }
+  const c=S.cur, before=snap(), index=c.opts[slot]; let msg, title, pickT, end=null;
+  if(c.kind==="W"){
+    const o=c.q.o[index], keys=[...CAREER,"mind","hp","luck"];
+    applyF(o.f,keys);
+    msg=feedback(o.f,keys); title=c.q.t; pickT=o.t;
+  }
+  else if(c.kind==="E"){ const o=c.all[index]; const out=resolve(o); msg=out.r; end=out.end; title=c.e.t; pickT=o.t; }
+  else { const o=c.e.o[index]; applyF(o.f,["mind","hp","luck"]); msg=o.r; title=c.e.t; pickT=o.t; if(o.n) S.follow.push({id:o.n,due:S.age+(o.y||1)}); }
+  if(c.scene){
+    title=c.scene.t; pickT=c.scene.o[index];
+    const changes=SK.filter(([k])=>S.st[k]!==before[k]).map(([k,label])=>{
+      const change=S.st[k]-before[k];
+      return label+(change>0?" +":" ")+change;
+    });
+    const result=c.scene.r?c.scene.r[index]:"生活中的做法也會影響工作和身心。";
+    msg=changes.length?result+" "+changes.join("、"):result;
+  }
   S.cur=null;
   if(end){ log("🌟 "+title+"：「"+pickT+"」","mile"); renderAll(true,before); endGame("alt",end); return; }
   setBubble(mood(before),2400);
   const card=$("card"); const ob=card.querySelector(".opts"); if(ob) ob.remove(); const hn=card.querySelector(".chip"); if(hn) hn.remove();
   const r=document.createElement("div"); r.className="result"; const sm=document.createElement("small"); sm.textContent="你選了：「"+pickT+"」"; r.appendChild(sm); r.appendChild(document.createTextNode(msg)); card.appendChild(r);
   const nb=document.createElement("button"); nb.type="button"; nb.className="btn terra contbtn"; nb.textContent="繼續 ▶"; nb.addEventListener("click",resumeAfterChoice); card.appendChild(nb); nb.focus({preventScroll:true});
-  log((c.kind==="W"?"💼 ":"🐾 ")+title+"：「"+pickT+"」"+(c.kind!=="W"&&msg?" "+msg:""));
+  log((c.kind==="W"&&!c.scene?"💼 ":"🐾 ")+title+"：「"+pickT+"」"+((c.kind!=="W"||c.scene)&&msg?" "+msg:""));
   renderAll(true,before);
   checkZero();
 }
@@ -1247,7 +1400,7 @@ document.addEventListener("visibilitychange",()=>{ if(document.hidden && S && !S
 
 /* ================= 結算 ================= */
 const ACH={
-  top:["🏔️","站上高階主管"], fast:["🚀","30 歲前當上經理"], steady:["🧱","整局沒降過職"], back:["🔁","降職後東山再起"],
+  top:["🏔️","曾升任執行長"], fast:["🚀","30 歲前當上經理"], steady:["🧱","整局沒降過職"], back:["🔁","降職後東山再起"],
   zen:["🌿","心理餘裕從沒低於 30"], fit:["💪","結算時健康 80 以上"], lucky:["🍀","幸運破 90"], social:["😺","同事關係破 90"], full:["🎂","平安撐到 65 歲退休"],
   clean:["🧾","誠實面對稽核"], family:["🍼","成家，還有了小喵"], poach:["✈️","隱藏結局：外商總監"], startup:["🔔","隱藏結局：創業上市"], heir:["🏯","隱藏結局：回家接班"], bnb:["🌊","隱藏結局：海邊民宿"]
 };
@@ -1275,7 +1428,8 @@ function loadBoard(box){
     d.top.forEach(r=>{
       const tr=document.createElement("tr");
       if(LB_MINE&&r.name===LB_MINE.name&&r.cash===LB_MINE.cash) tr.className="me";
-      [r.rank,r.name,r.title,fmtM(r.cash)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+      const title=r.title==="數據分析專員"?GN[1]:r.title;
+      [r.rank,r.name,title,fmtM(r.cash)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
       body.appendChild(tr);
     });
     tb.appendChild(body); box.appendChild(tb);
@@ -1284,7 +1438,7 @@ function loadBoard(box){
     box.appendChild(p);
   }).catch(()=>{ box.innerHTML='<p class="muted lbnote">排行榜暫時讀不到，晚點再試。</p>'; });
 }
-const GT=["","穩穩的專員喵生","可靠的資深喵","帶隊的組長喵","撐起一片天的經理喵","部門的頂梁喵","站上島頂的高階喵"];
+const GT=["","穩穩的專員喵生","可靠的資深喵","帶隊的組長喵","撐起一片天的經理喵","部門的頂梁喵","站上島頂的執行長喵"];
 function endGame(kind,key){
   if(S.ended) return; S.ended=true; S.wait=false; freeze(false);
   if(!S.hist.length||S.hist[S.hist.length-1].age!==S.age) S.hist.push({age:S.age,c:CAREER.reduce((a,k)=>a+S.st[k],0)/4,m:S.st.mind,g:S.grade});
@@ -1329,7 +1483,7 @@ function renderEnd(kind,key,letter,life,got,saved){
     d.innerHTML=`<div class="sl"><span>${SKF[k]}</span><b>${v}</b></div><div class="sbar"><i style="width:${v}%;background:var(--c-${k})"></i></div>`; es.appendChild(d); });
   drawChart();
   const tl=$("eTl"); tl.innerHTML="";
-  [{age:22,t:"進入喵喵金控，成為數據分析專員"}].concat(S.ms).concat(kind==="finish"?[{age:65,t:"退休結算，最後職等「"+GN[S.grade]+"」"}]:kind==="alt"?[{age:S.age,t:ALT[key].tl}]:[{age:S.age,t:"提早離開喵島"}]).forEach(m=>{
+  [{age:START_AGE,t:"進入喵喵金控，成為"+GN[1]}].concat(S.ms).concat(kind==="finish"?[{age:65,t:"退休結算，最後職等「"+GN[S.grade]+"」"}]:kind==="alt"?[{age:S.age,t:ALT[key].tl}]:[{age:S.age,t:"提早離開喵島"}]).forEach(m=>{
     const li=document.createElement("li"); const b=document.createElement("b"); b.textContent=m.age+"歲"; li.appendChild(b); li.appendChild(document.createTextNode(m.t)); tl.appendChild(li); });
   const ab=$("eAch"); ab.innerHTML="";
   $("eAchN").textContent="（累計 "+Object.keys(saved).filter(k=>ACH[k]).length+" / "+Object.keys(ACH).length+"）";
@@ -1380,7 +1534,7 @@ function storyText(){
   const bg=S.bg,B=BMAP[S.breed],nm=S.name;
   let t=`${nm}是一隻${B.n}，出生在${bg.region.n}（${bg.region.d}），在${bg.fam.p}長大。${bg.fam.d}`;
   t+=`小學時${bg.child.n}，${bg.child.d}。中學${bg.teen.n}，${bg.teen.d}。大學念${bg.major.n}，${bg.exp.n}。`;
-  t+=`個性是「${bg.per.n}」，${bg.per.d}。22 歲這年，${nm}收到喵喵金控數據分析專員的錄取通知。過去的這些事，說不定哪天會在職場上回來找你。`;
+  t+=`個性是「${bg.per.n}」，${bg.per.d}。22 歲這年，${nm}收到喵喵金控${GN[1]}的錄取通知。過去的這些事，說不定哪天會在職場上回來找你。`;
   return t;
 }
 function toIntro(seed){
@@ -1404,7 +1558,7 @@ function startGame(){
   buildStats(); setPaused(false); renderIdle();
   $("tod").innerHTML=SVGI.rise.replace(/^/,"<i>")+"</i><i>"+SVGI.sun+"</i><i>"+SVGI.set+"</i><i>"+SVGI.moon+"</i>";
   show("game");
-  log("👋 "+BMAP[S.breed].n+" "+S.name+" 加入喵喵金控，職稱「數據分析專員」。","mile");
+  log("👋 "+BMAP[S.breed].n+" "+S.name+" 加入喵喵金控，職稱「"+GN[S.grade]+"」。","mile");
   renderAll(); clockUpdate(); startYear();
 }
 $("go").addEventListener("click",()=>{ const s=pendingSeed?pendingSeed.seed:null; pendingSeed=null; toIntro(s); });
