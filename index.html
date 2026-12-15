@@ -1115,7 +1115,7 @@ function initState(name,seed,bk){
   const era={}; shuffle(EV.filter(e=>e.era)).slice(0,ri(2,3)).forEach(e=>era[e.id]=ri(e.era[0],e.era[1]));
     const off={}; shuffle(["C-STOCK","G-WHISTLE","C-FRAUD","C-HOUSE","C-SIDE","C-HUNT","G-STUCK","C-LOVE","H-LONELY","H-MID",
     "C-HEALTH","H-EMBA","H-REUNION","C-MATCH","G-GENIUS","H-BURN","H-OVERWORK","G-ABROAD","C-COLD","G-LAYOFF"]).slice(0,10).forEach(id=>off[id]=1);
-  S={name,seed,breed:bk,bg,st,F,era,age:START_AGE,grade:1,since:START_AGE,maxGrade:1,pendingDemote:false,
+  S={name,seed,breed:bk,bg,st,F,era,age,off:START_AGE,grade:1,since:START_AGE,maxGrade:1,pendingDemote:false,
      plan:planSlots(),slots:[],si:0,yt:0,cur:null,wait:false,paused:false,ended:false,
      cash:({"家裡有礦":300,"小康之家":30,"單親家庭":10,"需要負擔家計":5})[bg.fam.n]||10,
      seenW:{},seenL:{},seenE:{},follow:[],n:0,nCh:0,hist:[],ms:[],promo:0,demo:0,lowMind:st.mind,maxLuck:st.luck,maxPeer:st.peer,comeback:false,demotedFrom:0,start:Object.assign({},st)};
@@ -1137,6 +1137,7 @@ function lifePool(auto){ return Object.keys(DATA.L).filter(id=>{const e=DATA.L[i
 // 條件出題：年齡、職等、背景旗標、數值門檻全部符合才會進題池
 function evOK(e){
   if(S.seenE[e.id]) return false;
+  if(S.off&&S.off[e.id]) return false;
   if(e.a && (S.age<e.a[0]||S.age>e.a[1])) return false;
   if(e.g && (S.grade<e.g[0]||S.grade>e.g[1])) return false;
   if(e.req && !e.req(S)) return false;
