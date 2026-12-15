@@ -636,6 +636,7 @@ const ALT={
 
 /* ================= 規則常數（依《職場事件題庫》與《生活事件題庫》） ================= */
 const YEAR_MS = 2000;                 // 每一年實際跑的時間；遇到抉擇會暫停（43 年 × 2 秒 ＋ 約 27 題選擇 ≈ 6 分鐘）
+const AUTO_HOLD_MS = 1800;  // 自動事件卡至少停留多久（毫秒）
 const SPEED = Math.min(40,Math.max(1,+(new URLSearchParams(location.search).get("speed"))||1)); // 測試用快轉
 const START_AGE = 22, LAST_AGE = 64;  // 22～64 歲出題，65 歲退休結算
 const GN = ["","銀行專員","資深專員","組長","經理","處長","執行長"];
@@ -1228,6 +1229,7 @@ function showLife(id){
     moveHero(z,mood(before));
     S.cur=null;
     renderCard({kick:"Life",z,t:e.t,d:e.d,tag:"小事件",auto:true});
+    S.hold = AUTO_HOLD_MS;
     log("🐾 "+e.t+"："+e.d.replace(/。$/,"")+"。");
     renderAll(true,before);
     checkZero();
@@ -1269,6 +1271,7 @@ function showEv(id){
     moveHero(z,mood(before)); S.cur=null;
     const txt=(d?d:"")+(out.r?(d?" ":"")+out.r.replace(/^🎲 判定(成功！|失敗…)/,""):"");
     renderCard({kick:e.k,z,t:e.t,d:txt,tag:e.ms?"里程碑":"小事件",auto:true});
+    S.hold = AUTO_HOLD_MS;
     log((e.ms?"🏁 ":"🐾 ")+e.t+"："+txt.replace(/。$/,"")+"。",e.ms?"mile":"");
     renderAll(true,before); checkZero(); return;
   }
@@ -1418,7 +1421,9 @@ let lastT=0;
 function loop(t){
   const dt=lastT?Math.min(100,t-lastT):0; lastT=t;
   if(S && !isPaused() && $("game").classList.contains("on")){
-    S.yt+=dt*SPEED;
+    /*S.yt+=dt*SPEED;*/
+    if(S.hold>0) S.hold-=dt*SPEED;
+    else S.yt+=dt*SPEED;
     if(S.si<S.slots.length && S.yt>=slotAt(S.si)*YEAR_MS) fireSlot();
     else if(S.si>=S.slots.length && S.yt>=YEAR_MS) endYear();
     if(S && !S.ended) clockUpdate();
